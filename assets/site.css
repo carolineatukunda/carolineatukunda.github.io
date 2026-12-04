@@ -181,3 +181,32 @@ details.extra .gallery{margin-top:10px;columns:4 180px}
 section.band.wide>.intro,.band.wide .intro{margin-bottom:28px}
 @media(max-width:820px){.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:span 2}.card.feature{grid-column:span 2;grid-row:auto}.card.feature .cimg{min-height:0;aspect-ratio:4/3}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.card.feature,.card.wide{grid-column:auto}.card.wide .cimg{aspect-ratio:4/3}.pn{grid-template-columns:minmax(0,1fr)}.pn a.r{text-align:left}.wall a{aspect-ratio:3/4}}
+
+/* sketch-to-stage sliders */
+.cmps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cmps.one{grid-template-columns:minmax(0,420px)}
+.cmp-fig{margin:0}
+.cmp-fig figcaption{font-size:14px;padding-top:8px}
+.cmp{position:relative;aspect-ratio:3/4;overflow:hidden;background:#fff;touch-action:pan-y;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;pointer-events:none}
+.cmp img.a{object-fit:contain;background:#fff;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp .knob{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0003;pointer-events:none}
+.cmp .knob::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;font:500 15px Inter,sans-serif;letter-spacing:2px;box-shadow:0 2px 10px #0003}
+.cmp .tag{position:absolute;bottom:10px;font-size:12px;background:#fff;color:#141414;padding:2px 8px;pointer-events:none}
+.cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.land .fig button{aspect-ratio:4/3}
+@media(max-width:820px){.cmps{grid-template-columns:1fr 1fr}.row.two{display:grid;overflow:visible}.row.two .fig{flex:none}}
+@media(max-width:600px){.cmps,.row.two{grid-template-columns:minmax(0,1fr)}}
+
+/* motion: page cross-fades, scroll reveals, viewer zoom (all off when reduced motion is set) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.lb{transition:opacity .25s ease;opacity:0}
+.lb.on{opacity:1}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html.js .rv{opacity:1;transform:none;transition:none}.lb{transition:none}}
+@starting-style{.lb.on{opacity:0}}
